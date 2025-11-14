@@ -1,0 +1,102 @@
+﻿@using IQTestProject.Services
+@model TestConfig
+
+@{
+    ViewData["Title"] = "Cấu hình bài kiểm tra";
+}
+
+<div class="container configure-container animate__animated animate__fadeIn">
+    <div class="card configure-card shadow-lg">
+        <div class="card-header bg-gradient text-white">
+            <h2 class="mb-0">Cấu hình bài kiểm tra</h2>
+        </div>
+        <div class="card-body">
+            <!-- Hiển thị thông báo thành công -->
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success" role="alert">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+
+            <!-- Hiển thị lỗi -->
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            <form asp-action="ConfigureTest" method="post">
+                <div class="form-group mb-4">
+                    <label class="form-label">Tổng số câu hỏi</label>
+                    <input asp-for="TotalQuestions" class="form-control" type="number" min="1" max="30" required />
+                    <span asp-validation-for="TotalQuestions" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label class="form-label">Thời gian làm bài (giây)</label>
+                    <input asp-for="TimeLimit" class="form-control" type="number" min="60" required />
+                    <span asp-validation-for="TimeLimit" class="text-danger"></span>
+                    <small class="form-text text-muted">Tối thiểu 60 giây.</small>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label class="form-label">Tỷ lệ độ khó (%)</label>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label>Dễ</label>
+                            <input name="DifficultyDistribution[Easy]" class="form-control" type="number" step="0.01" min="0" max="1" value="@Model.DifficultyDistribution["Easy"]" required />
+                        </div>
+                        <div class="col-md-4">
+                            <label>Trung bình</label>
+                            <input name="DifficultyDistribution[Medium]" class="form-control" type="number" step="0.01" min="0" max="1" value="@Model.DifficultyDistribution["Medium"]" required />
+                        </div>
+                        <div class="col-md-4">
+                            <label>Khó</label>
+                            <input name="DifficultyDistribution[Hard]" class="form-control" type="number" step="0.01" min="0" max="1" value="@Model.DifficultyDistribution["Hard"]" required />
+                        </div>
+                    </div>
+                    <small class="form-text text-muted">Tổng tỷ lệ phải bằng 1 (100%).</small>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label class="form-label">Số câu theo danh mục (để 0 nếu không giới hạn)</label>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label>Toán học</label>
+                            <input name="CategoryDistribution[Math]" class="form-control" type="number" min="0" value="@Model.CategoryDistribution["Math"]" />
+                        </div>
+                        <div class="col-md-4">
+                            <label>Địa lý</label>
+                            <input name="CategoryDistribution[Geography]" class="form-control" type="number" min="0" value="@Model.CategoryDistribution["Geography"]" />
+                        </div>
+                        <div class="col-md-4">
+                            <label>Vật lý</label>
+                            <input name="CategoryDistribution[Physics]" class="form-control" type="number" min="0" value="@Model.CategoryDistribution["Physics"]" />
+                        </div>
+                        <div class="col-md-4">
+                            <label>Văn học</label>
+                            <input name="CategoryDistribution[Literature]" class="form-control" type="number" min="0" value="@Model.CategoryDistribution["Literature"]" />
+                        </div>
+                        <div class="col-md-4">
+                            <label>Logic</label>
+                            <input name="CategoryDistribution[Logic]" class="form-control" type="number" min="0" value="@Model.CategoryDistribution["Logic"]" />
+                        </div>
+                        <div class="col-md-4">
+                            <label>Khác</label>
+                            <input name="CategoryDistribution[Other]" class="form-control" type="number" min="0" value="@Model.CategoryDistribution["Other"]" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-primary btn-custom">Lưu và tạo bài kiểm tra</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+<!-- Script validation -->
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>

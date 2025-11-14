@@ -1,0 +1,89 @@
+﻿@model List<IQTestProject.Models.Account>
+
+@{
+    ViewData["Title"] = "Quản Lý Tài Khoản";
+}
+
+<div class="container account-container animate__animated animate__fadeIn">
+    <div class="card account-card shadow-lg">
+        <div class="card-header bg-gradient text-white">
+            <h2 class="mb-0">Quản Lý Tài Khoản</h2>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Trạng Thái</th>
+                            <th>Lần Đăng Nhập Cuối</th>
+                            <th>Hành Động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var account in Model)
+                        {
+                            <tr class="animate__animated animate__fadeInUp">
+                                <td>@(account.User?.Username ?? "Chưa liên kết")</td>
+                                <td>@(account.User?.Email ?? "N/A")</td>
+                                <td>
+                                    <span class="badge @(account.Status == "Active" ? "bg-success" : "bg-danger")">
+                                        @(account.Status == "Active" ? "Đang hoạt động" : "Bị khóa")
+                                    </span>
+                                </td>
+                                <td>@(account.LastLogin?.ToString("dd/MM/yyyy HH:mm:ss") ?? "Chưa đăng nhập")</td>
+                                <td>
+                                    <button class="btn btn-sm @(account.Status == "Active" ? "btn-warning" : "btn-success") toggle-status"
+                                            data-account-id="@account.AccountId">
+                                        @(account.Status == "Active" ? "Vô hiệu hóa" : "Kích hoạt")
+                                    </button>
+                                    <a href="@Url.Action("ViewHistory", new { accountId = account.AccountId })"
+                                       class="btn btn-sm btn-info ms-2">Xem lịch sử</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('.toggle-status').click(function() {
+                var accountId = $(this).data('account-id');
+                var button = $(this);
+                var statusCell = button.closest('tr').find('td:nth-child(3)');
+
+                $.ajax({
+                    url: '@Url.Action("ToggleStatus")',
+                    type: 'POST',
+                    data: { accountId: accountId },
+                    success: function(response) {
+                        if (response.success) {
+                            // Cập nhật nút
+                            button.text(response.status == 'Active' ? 'Vô hiệu hóa' : 'Kích hoạt');
+                            button.removeClass('btn-warning btn-success')
+                                  .addClass(response.status == 'Active' ? 'btn-warning' : 'btn-success');
+                            // Cập nhật trạng thái
+                            statusCell.html(`<span class="badge ${response.status == 'Active' ? 'bg-success' : 'bg-danger'}">${response.status == 'Active' ? 'Đang hoạt động' : 'Bị khóa'}</span>`);
+                            alert(response.message);
+                        } else {
+                            alert(response.message);
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        alert('Đã có lỗi xảy ra: ' + error);
+                    }
+                });
+            });
+        });
+    </script>
+}

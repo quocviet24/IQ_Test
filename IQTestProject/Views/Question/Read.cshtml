@@ -1,0 +1,151 @@
+﻿@model List<IQTestProject.Models.Question>
+
+@{
+    ViewData["Title"] = "Danh sách câu hỏi";
+    var selectedDifficulty = ViewBag.SelectedDifficulty as string;
+    var selectedCategory = ViewBag.SelectedCategory as string;
+    int currentPage = ViewBag.CurrentPage;
+    int totalPages = ViewBag.TotalPages;
+}
+
+<div class="container question-container animate__animated animate__fadeIn">
+    <div class="card question-card shadow-lg">
+        <div class="card-header bg-gradient text-white d-flex justify-content-between align-items-center">
+            <h2 class="mb-0">Danh sách câu hỏi</h2>
+            <div>
+                <a asp-controller="Question" asp-action="Create" class="btn btn-success btn-custom me-2">
+                    Tạo câu hỏi mới
+                </a>
+                <a asp-controller="Question" asp-action="Create_V2" class="btn btn-success btn-custom">
+                    Tạo câu hỏi mới version 2
+                </a>
+            </div>
+        </div>
+        <div class="card-body">
+            <!-- Bộ lọc -->
+            <form asp-action="Read" method="get" class="mb-4">
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="form-label">Lọc theo độ khó</label>
+                        <select name="difficulty" class="form-control" onchange="this.form.submit()">
+                            <option value="">Tất cả</option>
+                            <option value="Easy" selected="@(selectedDifficulty == "Easy")">Dễ</option>
+                            <option value="Medium" selected="@(selectedDifficulty == "Medium")">Trung bình</option>
+                            <option value="Hard" selected="@(selectedDifficulty == "Hard")">Khó</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Lọc theo danh mục</label>
+                        <select name="category" class="form-control" onchange="this.form.submit()">
+                            <option value="">Tất cả</option>
+                            <option value="Math" selected="@(selectedCategory == "Math")">Toán học</option>
+                            <option value="Geography" selected="@(selectedCategory == "Geography")">Địa lý</option>
+                            <option value="Physics" selected="@(selectedCategory == "Physics")">Vật lý</option>
+                            <option value="Literature" selected="@(selectedCategory == "Literature")">Văn học</option>
+                            <option value="Logic" selected="@(selectedCategory == "Logic")">Logic</option>
+                            <option value="Other" selected="@(selectedCategory == "Other")">Khác</option>
+                        </select>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Phân trang trên cùng -->
+            <nav aria-label="Page navigation" class="mb-4">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                        <a class="page-link" asp-action="Read" asp-route-difficulty="@selectedDifficulty" asp-route-category="@selectedCategory" asp-route-page="1">Trang đầu</a>
+                    </li>
+                    <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                        <a class="page-link" asp-action="Read" asp-route-difficulty="@selectedDifficulty" asp-route-category="@selectedCategory" asp-route-page="@(currentPage - 1)">Trước</a>
+                    </li>
+                    <li class="page-item active">
+                        <span class="page-link">@currentPage</span>
+                    </li>
+                    <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                        <a class="page-link" asp-action="Read" asp-route-difficulty="@selectedDifficulty" asp-route-category="@selectedCategory" asp-route-page="@(currentPage + 1)">Sau</a>
+                    </li>
+                    <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                        <a class="page-link" asp-action="Read" asp-route-difficulty="@selectedDifficulty" asp-route-category="@selectedCategory" asp-route-page="@totalPages">Trang cuối</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Bảng danh sách câu hỏi -->
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Nội dung</th>
+                            <th>Độ khó</th>
+                            <th>Danh mục</th>
+                            <th>Đáp án</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var question in Model)
+                        {
+                            <tr class="animate__animated animate__fadeInUp">
+                                <td>@question.QuestionId</td>
+                                <td>@question.Content</td>
+                                <td>
+                                    <span class="badge @(question.Difficulty == "Easy" ? "bg-success" : question.Difficulty == "Medium" ? "bg-warning" : "bg-danger")">
+                                        @question.Difficulty
+                                    </span>
+                                </td>
+                                <td>@question.Category</td>
+                                <td>
+                                    <ul class="option-list">
+                                        @foreach (var option in question.QuestionOptions)
+                                        {
+                                            <li>
+                                                @option.OptionText
+                                                <span class="@(option.IsCorrect ? "text-success" : "text-danger") fw-bold">
+                                                    @(option.IsCorrect ? "✔ Đúng" : "✘ Sai")
+                                                </span>
+                                            </li>
+                                        }
+                                    </ul>
+                                </td>
+                                <td>
+                                    <a asp-controller="Question" asp-action="Update" asp-route-id="@question.QuestionId"
+                                       class="btn btn-warning btn-sm me-2">Sửa</a>
+                                    <a asp-controller="Question" asp-action="Delete" asp-route-id="@question.QuestionId"
+                                       class="btn btn-danger btn-sm"
+                                       onclick="return confirm('Bạn có chắc chắn muốn xóa câu hỏi này không?');">
+                                        Xóa
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Phân trang dưới cùng -->
+            <nav aria-label="Page navigation" class="mt-4">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                        <a class="page-link" asp-action="Read" asp-route-difficulty="@selectedDifficulty" asp-route-category="@selectedCategory" asp-route-page="1">Trang đầu</a>
+                    </li>
+                    <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                        <a class="page-link" asp-action="Read" asp-route-difficulty="@selectedDifficulty" asp-route-category="@selectedCategory" asp-route-page="@(currentPage - 1)">Trước</a>
+                    </li>
+                    <li class="page-item active">
+                        <span class="page-link">@currentPage</span>
+                    </li>
+                    <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                        <a class="page-link" asp-action="Read" asp-route-difficulty="@selectedDifficulty" asp-route-category="@selectedCategory" asp-route-page="@(currentPage + 1)">Sau</a>
+                    </li>
+                    <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                        <a class="page-link" asp-action="Read" asp-route-difficulty="@selectedDifficulty" asp-route-category="@selectedCategory" asp-route-page="@totalPages">Trang cuối</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />

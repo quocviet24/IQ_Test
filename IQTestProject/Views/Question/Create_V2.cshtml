@@ -1,0 +1,115 @@
+﻿@model IQTestProject.Models.Question
+
+@{
+    ViewData["Title"] = "Tạo câu hỏi mới (V2)";
+}
+
+<div class="container create-container animate__animated animate__fadeIn">
+    <div class="card create-card shadow-lg">
+        <div class="card-header bg-gradient text-white">
+            <h2 class="mb-0">Tạo câu hỏi mới (V2)</h2>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create_V2" method="post" id="createForm">
+                <!-- Ô nhập dữ liệu thô -->
+                <div class="form-group mb-4">
+                    <label class="form-label">Nhập dữ liệu câu hỏi</label>
+                    <textarea id="rawInput" class="form-control" rows="6" placeholder="Dán dữ liệu câu hỏi vào đây..."></textarea>
+                    <small class="form-text text-muted">Nhập câu hỏi và đáp án theo định dạng: Câu hỏi + xuống dòng + 4 đáp án, đáp án đúng kết thúc bằng 'v'.</small>
+                </div>
+
+                <!-- Các trường sẽ được điền tự động -->
+                <div class="form-group mb-4">
+                    <label class="form-label">Nội dung câu hỏi</label>
+                    <input asp-for="Content" class="form-control" />
+                </div>
+
+                <div class="form-group mb-4">
+                    <label class="form-label">Đường dẫn ảnh (nếu có)</label>
+                    <input asp-for="ImagePath" class="form-control" />
+                </div>
+
+                <div class="form-group mb-4">
+                    <label class="form-label">Độ khó</label>
+                    <select asp-for="Difficulty" class="form-control">
+                        <option value="Easy">Dễ</option>
+                        <option value="Medium">Trung bình</option>
+                        <option value="Hard">Khó</option>
+                    </select>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label class="form-label">Danh mục</label>
+                    <select asp-for="Category" class="form-control">
+                        <option value="Math">Toán học</option>
+                        <option value="Geography">Địa lý</option>
+                        <option value="Physics">Vật lý</option>
+                        <option value="Literature">Văn học</option>
+                        <option value="Logic">Logic</option>
+                        <option value="Other">Khác</option>
+                    </select>
+                </div>
+
+                <h4 class="option-title">Đáp án</h4>
+                <div id="options" class="options-container">
+                    @for (int i = 0; i < 4; i++)
+                    {
+                        <div class="form-group option-group mb-3 animate__animated animate__fadeInUp">
+                            <label class="form-label">Đáp án @(i + 1)</label>
+                            <input asp-for="QuestionOptions[i].OptionText" class="form-control" />
+                            <div class="form-check mt-2">
+                                <input asp-for="QuestionOptions[i].IsCorrect" class="form-check-input" id="isCorrect_@i" />
+                                <label class="form-check-label" for="isCorrect_@i">Đáp án đúng?</label>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-primary btn-custom">Tạo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+<!-- jQuery -->
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $("#rawInput").on("input", function () {
+            var rawData = $(this).val().trim();
+            if (rawData) {
+                // Tách dữ liệu thành các dòng
+                var lines = rawData.split("\n").map(line => line.trim()).filter(line => line.length > 0);
+
+                if (lines.length >= 5) { // Đảm bảo đủ 5 dòng (1 câu hỏi + 4 đáp án)
+                    // Điền câu hỏi
+                    $("#Content").val(lines[0]);
+
+                    // Reset tất cả checkbox trước khi gán lại
+                    $("input[id^='isCorrect_']").prop("checked", false);
+
+                    // Điền đáp án và kiểm tra đáp án đúng
+                    for (var i = 0; i < 4; i++) {
+                        var optionText = lines[i + 1];
+                        var isCorrect = optionText.endsWith("v");
+                        console.log("Option " + i + ": " + optionText + " - IsCorrect: " + isCorrect);
+                        // Xóa ký tự 'v' nếu có
+                        if (isCorrect) {
+                            optionText = optionText.substring(0, optionText.length - 1).trim();
+                        }
+
+                        // Điền text và tích checkbox
+                        $("#QuestionOptions_" + i + "__OptionText").val(optionText);
+                        $("#QuestionOptions_" + i + "__IsCorrect").prop("checked", isCorrect);
+                    }
+                }
+            }
+        });
+    });
+</script>

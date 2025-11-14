@@ -1,0 +1,59 @@
+﻿@model List<IQTestProject.Models.Test>
+
+@{
+    ViewData["Title"] = "Lịch Sử Làm Bài Kiểm Tra";
+}
+
+<div class="container history-container animate__animated animate__fadeIn">
+    <div class="card history-card shadow-lg">
+        <div class="card-header bg-gradient text-white">
+            <h2 class="mb-0">Lịch Sử Làm Bài Kiểm Tra</h2>
+        </div>
+        <div class="card-body">
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-warning animate__animated animate__fadeInUp">
+                    @ViewBag.Message
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Thời gian bắt đầu</th>
+                                <th>Thời gian kết thúc</th>
+                                <th>Điểm IQ</th>
+                                <th>Chi tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var test in Model)
+                            {
+                                <tr class="animate__animated animate__fadeInUp">
+                                    <td>@test.StartTime?.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                                    <td>@test.EndTime?.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                                    <td class="text-success fw-bold">@test.Score</td>
+                                    <td>
+                                        <a href="@Url.Action("Result", "Test", new { testId = test.TestId })"
+                                           class="btn btn-info btn-sm">Xem chi tiết</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+
+            <div class="text-center mt-4">
+                <a href="@Url.Action("Start", "Test")" class="btn btn-success btn-lg btn-custom me-2">
+                    Làm bài kiểm tra mới
+                </a>
+                <a href="@Url.Action("Index", "Home")" class="btn btn-primary btn-lg btn-custom">
+                    Về trang chủ
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

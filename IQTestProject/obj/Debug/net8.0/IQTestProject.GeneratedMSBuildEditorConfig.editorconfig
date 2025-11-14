@@ -1,0 +1,101 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = IQTestProject
+build_property.RootNamespace = IQTestProject
+build_property.ProjectDir = T:\Learning\Ky7\PRN222\Project\FinalProject\IQTestProject\IQTestProject\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = T:\Learning\Ky7\PRN222\Project\FinalProject\IQTestProject\IQTestProject
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[T:/Learning/Ky7/PRN222/Project/FinalProject/IQTestProject/IQTestProject/Views/AccountManagement/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudE1hbmFnZW1lbnRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[T:/Learning/Ky7/PRN222/Project/FinalProject/IQTestProject/IQTestProject/Views/AccountManagement/ViewHistory.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudE1hbmFnZW1lbnRcVmlld0hpc3RvcnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[T:/Learning/Ky7/PRN222/Project/FinalProject/IQTestProject/IQTestProject/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[T:/Learning/Ky7/PRN222/Project/FinalProject/IQTestProject/IQTestProject/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[T:/Learning/Ky7/PRN222/Project/FinalProject/IQTestProject/IQTestProject/Views/Login/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9naW5cTG9naW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[T:/Learning/Ky7/PRN222/Project/FinalProject/IQTestProject/IQTestProject/Views/Question/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUXVlc3Rpb25cQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[T:/Learning/Ky7/PRN222/Project/FinalProject/IQTestProject/IQTestProject/Views/Question/Create_V2.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUXVlc3Rpb25cQ3JlYXRlX1YyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[T:/Learning/Ky7/PRN222/Project/FinalProject/IQTestProject/IQTestProject/Views/Question/Read.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUXVlc3Rpb25cUmVhZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[T:/Learning/Ky7/PRN222/Project/FinalProject/IQTestProject/IQTestProject/Views/Question/Update.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUXVlc3Rpb25cVXBkYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[T:/Learning/Ky7/PRN222/Project/FinalProject/IQTestProject/IQTestProject/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[T:/Learning/Ky7/PRN222/Project/FinalProject/IQTestProject/IQTestProject/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[T:/Learning/Ky7/PRN222/Project/FinalProject/IQTestProject/IQTestProject/Views/Test/ConfigureTest.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGVzdFxDb25maWd1cmVUZXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[T:/Learning/Ky7/PRN222/Project/FinalProject/IQTestProject/IQTestProject/Views/Test/DoTest.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGVzdFxEb1Rlc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[T:/Learning/Ky7/PRN222/Project/FinalProject/IQTestProject/IQTestProject/Views/Test/History.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGVzdFxIaXN0b3J5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[T:/Learning/Ky7/PRN222/Project/FinalProject/IQTestProject/IQTestProject/Views/Test/Result.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGVzdFxSZXN1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[T:/Learning/Ky7/PRN222/Project/FinalProject/IQTestProject/IQTestProject/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[T:/Learning/Ky7/PRN222/Project/FinalProject/IQTestProject/IQTestProject/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[T:/Learning/Ky7/PRN222/Project/FinalProject/IQTestProject/IQTestProject/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-w9fbv3uled

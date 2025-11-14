@@ -1,0 +1,105 @@
+﻿@model IQTestProject.Models.Test
+
+@{
+    ViewData["Title"] = "Bài Kiểm Tra IQ";
+}
+
+<div class="container quiz-container animate__animated animate__fadeIn">
+    <div class="card quiz-card shadow-lg">
+        <div class="card-header bg-gradient text-white">
+            <h2 class="mb-0">Bài Kiểm Tra IQ</h2>
+            <div class="timer-wrapper">
+                <span class="timer-label">Thời gian còn lại:</span>
+                <span id="timer" class="timer-display"></span>
+            </div>
+        </div>
+        <div class="card-body">
+            <form asp-action="Submit" method="post" id="quizForm">
+                <input type="hidden" name="testId" value="@Model.TestId" />
+
+                @foreach (var tq in Model.TestQuestions)
+                {
+                    <div class="question-card mb-4 animate__animated animate__fadeInUp">
+                        <div class="question-header">
+                            <p class="question-text"><b>@tq.Question.Content</b></p>
+                        </div>
+                        <div class="options-group">
+                            @foreach (var option in tq.Question.QuestionOptions)
+                            {
+                                <div class="form-check option-item">
+                                    <input class="form-check-input" type="radio"
+                                           name="answers[@tq.QuestionId]"
+                                           value="@option.OptionId"
+                                           id="option_@option.OptionId" required />
+                                    <label class="form-check-label" for="option_@option.OptionId">
+                                        @option.OptionText
+                                    </label>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-submit btn-lg">Nộp bài</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script>
+    // Lấy TimeLimit từ ViewBag
+    var timeLeft = @ViewBag.TimeLimit; // Giá trị từ controller
+    var timerElement = document.getElementById("timer");
+    var testId = @Model.TestId;
+    var isSubmitting = false;
+
+    function updateTimer() {
+        var minutes = Math.floor(timeLeft / 60);
+        var seconds = timeLeft % 60;
+        timerElement.textContent = minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
+
+        if (timeLeft <= 0) {
+            isSubmitting = true;
+            document.getElementById("quizForm").submit();
+        } else {
+            timeLeft--;
+            setTimeout(updateTimer, 1000);
+        }
+    }
+
+    updateTimer();
+
+    // Phát hiện khi người dùng rời khỏi trang
+    window.addEventListener('beforeunload', function (e) {
+        if (!isSubmitting) {
+            var confirmationMessage = 'Nếu bạn thoát ra, bài test sẽ bị hủy bỏ. Bạn có chắc chắn muốn thoát?';
+            e.preventDefault();
+            e.returnValue = confirmationMessage;
+
+            $.ajax({
+                url: '@Url.Action("DeleteIncompleteTest", "Test")',
+                type: 'POST',
+                data: { testId: testId },
+                async: false,
+                success: function (response) {
+                    console.log(response.message);
+                },
+                error: function () {
+                    console.log('Lỗi khi xóa bài kiểm tra');
+                }
+            });
+
+            return confirmationMessage;
+        }
+    });
+
+    $('#quizForm').on('submit', function () {
+        isSubmitting = true;
+    });
+</script>

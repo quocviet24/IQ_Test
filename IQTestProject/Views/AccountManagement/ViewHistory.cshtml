@@ -1,0 +1,110 @@
+﻿@model List<IQTestProject.Models.Test>
+
+@{
+    ViewData["Title"] = "Lịch Sử Làm Bài - Account " + ViewBag.Account.AccountId;
+}
+
+<div class="container history-container animate__animated animate__fadeIn">
+    <div class="card history-card shadow-lg">
+        <div class="card-header bg-gradient text-white">
+            <h2 class="mb-0">Lịch Sử Làm Bài của Account #@ViewBag.Account.AccountId</h2>
+        </div>
+        <div class="card-body">
+            <div class="card mb-4 shadow-sm animate__animated animate__fadeInUp">
+                <div class="card-body">
+                    <strong>Username:</strong> @(ViewBag.User?.Username ?? "Chưa liên kết") <br />
+                    <strong>Trạng thái:</strong>
+                    <span class="badge @(ViewBag.Account.Status == "Active" ? "bg-success" : "bg-danger")">
+                        @ViewBag.Account.Status
+                    </span> <br />
+                    <strong>Tổng số bài đã làm:</strong> @ViewBag.TestCount <br />
+                    <strong>Điểm trung bình:</strong> @ViewBag.AverageScore.ToString("0.##")
+                </div>
+            </div>
+
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-info animate__animated animate__fadeInUp">@ViewBag.Message</div>
+            }
+            else if (!Model.Any())
+            {
+                <div class="alert alert-warning animate__animated animate__fadeInUp">
+                    Người dùng này chưa hoàn thành bài kiểm tra nào.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Thời gian bắt đầu</th>
+                                <th>Thời gian kết thúc</th>
+                                <th>Điểm số</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var test in Model)
+                            {
+                                <tr id="test-@test.TestId" class="animate__animated animate__fadeInUp">
+                                    <td>@test.StartTime?.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                                    <td>@test.EndTime?.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                                    <td class="text-success fw-bold">@test.Score</td>
+                                    <td>
+                                        <a href="@Url.Action("Result", "Test", new { testId = test.TestId })"
+                                           class="btn btn-sm btn-info me-2">Xem chi tiết</a>
+                                        <button class="btn btn-sm btn-danger delete-test"
+                                                data-test-id="@test.TestId">
+                                            Xóa
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+
+            <div class="text-center mt-4">
+                <a href="@Url.Action("Index")" class="btn btn-primary btn-custom">Quay lại</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('.delete-test').on('click', function () {
+            var testId = $(this).data('test-id');
+            if (confirm('Bạn có chắc chắn muốn xóa bài kiểm tra này?')) {
+                $.ajax({
+                    url: '@Url.Action("DeleteTest", "AccountManagement")',
+                    type: 'POST',
+                    data: { testId: testId },
+                    success: function (response) {
+                        if (response.success) {
+                            $('#test-' + testId).fadeOut(300, function () {
+                                $(this).remove();
+                                var testCount = $('tbody tr').length;
+                                if (testCount === 0) {
+                                    $('.table-responsive').replaceWith('<div class="alert alert-warning animate__animated animate__fadeInUp">Người dùng này chưa hoàn thành bài kiểm tra nào.</div>');
+                                }
+                            });
+                            alert(response.message);
+                        } else {
+                            alert(response.message);
+                        }
+                    },
+                    error: function () {
+                        alert('Đã xảy ra lỗi khi xóa bài kiểm tra');
+                    }
+                });
+            }
+        });
+    });
+</script>

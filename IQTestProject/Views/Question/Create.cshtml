@@ -1,0 +1,69 @@
+﻿@model IQTestProject.Models.Question
+
+@{
+    ViewData["Title"] = "Tạo câu hỏi mới";
+}
+
+<div class="container create-container animate__animated animate__fadeIn">
+    <div class="card create-card shadow-lg">
+        <div class="card-header bg-gradient text-white">
+            <h2 class="mb-0">Tạo câu hỏi mới</h2>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create" method="post" id="createForm">
+                <div class="form-group mb-4">
+                    <label class="form-label">Nội dung câu hỏi</label>
+                    <input asp-for="Content" class="form-control" required />
+                </div>
+
+                <div class="form-group mb-4">
+                    <label class="form-label">Đường dẫn ảnh (nếu có)</label>
+                    <input asp-for="ImagePath" class="form-control" />
+                </div>
+
+                <div class="form-group mb-4">
+                    <label class="form-label">Độ khó</label>
+                    <select asp-for="Difficulty" class="form-control">
+                        <option value="Easy">Dễ</option>
+                        <option value="Medium">Trung bình</option>
+                        <option value="Hard">Khó</option>
+                    </select>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label class="form-label">Danh mục</label>
+                    <select asp-for="Category" class="form-control">
+                        <option value="Math">Toán học</option>
+                        <option value="Geography">Địa lý</option>
+                        <option value="Physics">Vật lý</option>
+                        <option value="Literature">Văn học</option>
+                        <option value="Logic">Logic</option>
+                        <option value="Other">Khác</option>
+                    </select>
+                </div>
+
+                <h4 class="option-title">Đáp án</h4>
+                <div id="options" class="options-container">
+                    @for (int i = 0; i < Model.QuestionOptions.Count; i++)
+                    {
+                        <div class="form-group option-group mb-3 animate__animated animate__fadeInUp">
+                            <label class="form-label">Đáp án @(i + 1)</label>
+                            <input asp-for="QuestionOptions[i].OptionText" class="form-control" required />
+                            <div class="form-check mt-2">
+                                <input asp-for="QuestionOptions[i].IsCorrect" class="form-check-input" id="isCorrect_@i" />
+                                <label class="form-check-label" for="isCorrect_@i">Đáp án đúng?</label>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-primary btn-custom">Tạo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />

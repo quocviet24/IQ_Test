@@ -1,0 +1,538 @@
+/* === Global Layout === */
+.main-wrapper {
+    min-height: calc(100vh - 200px);
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    padding: 20px 0;
+}
+
+/* === Navbar Styling === */
+.navbar {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    padding: 1rem;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+    color: #ffffff !important;
+}
+
+    .navbar-brand:hover {
+        transform: scale(1.05);
+    }
+
+.nav-link {
+    color: #ecf0f1 !important;
+    transition: all 0.3s ease;
+}
+
+    .nav-link:hover {
+        color: #e74c3c !important;
+        transform: translateY(-2px);
+    }
+
+/* === Footer Styling === */
+.footer {
+    background: #ffffff;
+    padding: 20px 0;
+    border-top: 2px solid #3498db;
+}
+
+.footer-link {
+    color: #3498db;
+    text-decoration: none;
+}
+
+    .footer-link:hover {
+        color: #2980b9;
+        text-decoration: underline;
+    }
+
+/* === Index Page === */
+.content-wrapper {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    width: 100%;
+}
+
+.title {
+    color: #2c3e50;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    color: #7f8c8d;
+    margin-bottom: 30px;
+}
+
+.score-card {
+    background: #3498db;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 10px;
+    margin: 20px auto;
+    max-width: 300px;
+    transition: transform 0.3s ease;
+}
+
+    .score-card:hover {
+        transform: scale(1.05);
+    }
+
+.score {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.btn-lg {
+    padding: 15px 30px;
+    font-size: 20px;
+}
+
+.btn-custom {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    background: #e74c3c;
+    border: none;
+}
+
+    .btn-custom:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        background: #c0392b;
+    }
+
+.login-prompt {
+    margin-top: 15px;
+    color: #666;
+}
+
+.login-link {
+    color: #3498db;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+    .login-link:hover {
+        text-decoration: underline;
+        color: #2980b9;
+    }
+
+.sidebar {
+    background: #ffffff;
+    padding: 20px;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-content {
+    position: sticky;
+    top: 20px;
+}
+
+.sidebar-title {
+    color: #2c3e50;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.leaderboard {
+    border: none;
+}
+
+    .leaderboard th {
+        background: #3498db;
+        color: white;
+        font-weight: 500;
+        padding: 10px;
+    }
+
+    .leaderboard td {
+        padding: 10px;
+        vertical-align: middle;
+    }
+
+    .leaderboard tr:nth-child(even) {
+        background: #f8f9fa;
+    }
+
+    .leaderboard tr:hover {
+        background: #e9ecef;
+        transition: background 0.2s ease;
+    }
+
+.score-cell {
+    font-weight: bold;
+    color: #e74c3c;
+}
+
+.table-sm th, .table-sm td {
+    padding: 5px;
+    font-size: 14px;
+}
+
+/* === DoTest Page === */
+.quiz-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.quiz-card {
+    background: #ffffff;
+    border-radius: 15px;
+    overflow: hidden;
+    border: none;
+}
+
+.card-header {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+    .card-header h2 {
+        color: black;
+        font-weight: 700;
+        font-size: 1.8rem;
+    }
+
+.timer-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.timer-label {
+    color: black;
+    font-size: 1.1rem;
+}
+
+.timer-display {
+    background: rgba(255, 255, 255, 0.2);
+    color: black;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    min-width: 60px;
+    text-align: center;
+}
+
+.card-body {
+    padding: 30px;
+}
+
+.question-card {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    transition: transform 0.3s ease;
+}
+
+    .question-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+.question-text {
+    color: #2c3e50;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.options-group {
+    padding-left: 20px;
+}
+
+.option-item {
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+    .option-item:hover {
+        background: #e9ecef;
+    }
+
+.form-check-input {
+    margin-right: 10px;
+    transform: scale(1.2);
+}
+
+.form-check-label {
+    color: #34495e;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.btn-submit {
+    background: #e74c3c;
+    border: none;
+    padding: 12px 40px;
+    border-radius: 25px;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+    .btn-submit:hover {
+        background: #c0392b;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+/* === History Page === */
+.history-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.history-card {
+    background: #ffffff;
+    border-radius: 15px;
+    overflow: hidden;
+    border: none;
+}
+
+.table {
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table-dark {
+    background: #3498db;
+}
+
+.table th, .table td {
+    vertical-align: middle;
+    padding: 15px;
+}
+
+.table tr:hover {
+    background: #e9ecef;
+    transition: background 0.3s ease;
+}
+
+.text-success {
+    color: #28a745 !important;
+}
+
+.btn-success {
+    background: #2ecc71;
+}
+
+    .btn-success:hover {
+        background: #27ae60;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+.btn-primary {
+    background: #3498db;
+}
+
+    .btn-primary:hover {
+        background: #2980b9;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+.btn-info {
+    background: #17a2b8;
+    border: none;
+}
+
+    .btn-info:hover {
+        background: #138496;
+    }
+
+.btn-sm {
+    padding: 5px 15px;
+}
+
+.alert {
+    border-radius: 10px;
+    padding: 15px;
+}
+
+/* === Result Page === */
+.result-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.result-card {
+    background: #ffffff;
+    border-radius: 15px;
+    overflow: hidden;
+    border: none;
+}
+
+.score-section {
+    text-align: center;
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.score-label {
+    font-size: 1.2rem;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.score-value {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #e74c3c;
+    margin: 0;
+}
+
+.score-description {
+    margin-top: 15px;
+    font-size: 1.1rem;
+}
+
+.detail-title {
+    color: #2c3e50;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.btn-secondary {
+    background: #7f8c8d;
+}
+
+    .btn-secondary:hover {
+        background: #6c7778;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+/* === Account Management Page === */
+.badge {
+    padding: 5px 10px;
+}
+
+.btn-danger {
+    background: #e74c3c;
+    border: none;
+}
+
+    .btn-danger:hover {
+        background: #c0392b;
+    }
+
+/* === Common Button Styling === */
+.btn-custom {
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+/* === Question Page === */
+.question-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.question-card {
+    background: #ffffff;
+    border-radius: 15px;
+    overflow: hidden;
+    border: none;
+}
+
+.option-list {
+    padding-left: 20px;
+    margin-bottom: 0;
+}
+
+    .option-list li {
+        margin-bottom: 5px;
+    }
+
+.btn-warning {
+    background: #ffc107;
+    border: none;
+}
+
+    .btn-warning:hover {
+        background: #e0a800;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+/* === Create Question Page === */
+.create-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.create-card {
+    background: #ffffff;
+    border-radius: 15px;
+    overflow: hidden;
+    border: none;
+}
+
+.form-label {
+    color: #2c3e50;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.form-control {
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 1rem;
+}
+
+.option-title {
+    color: #2c3e50;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.options-container {
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.option-group {
+    padding: 15px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* === Account Management Page === */
+.account-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.account-card {
+    background: #ffffff;
+    border-radius: 15px;
+    overflow: hidden;
+    border: none;
+}

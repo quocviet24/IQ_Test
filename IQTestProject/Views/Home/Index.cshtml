@@ -1,0 +1,215 @@
+﻿@{
+    ViewData["Title"] = "IQ Test Home";
+}
+
+<div class="container-fluid main-wrapper">
+    <div class="row">
+        <!-- Main content -->
+        <div class="col-md-9 text-center main-content">
+            <div class="content-wrapper">
+                <h1 class="display-4 title animate__animated animate__fadeInDown">
+                    Chào mừng đến với IQ Test
+                </h1>
+                <p class="lead subtitle animate__animated animate__fadeInUp">
+                    Khám phá tiềm năng trí tuệ của bạn ngay hôm nay!
+                </p>
+
+                @if (ViewBag.IsLoggedIn && ViewBag.HighestScore != null)
+                {
+                    <div class="score-card animate__animated animate__zoomIn">
+                        <h4>Điểm cao nhất của bạn: <span class="score">@ViewBag.HighestScore</span></h4>
+                    </div>
+                }
+
+                <div class="action-area">
+                    @if (ViewBag.IsLoggedIn)
+                    {
+                        <a href="@Url.Action("Start", "Test")" class="btn btn-primary btn-lg btn-custom animate__animated animate__pulse">
+                            Bắt đầu bài test
+                        </a>
+                    }
+                    else
+                    {
+                        <button class="btn btn-primary btn-lg btn-custom animate__animated animate__pulse"
+                                onclick="alert('Vui lòng đăng nhập để làm bài test!')">
+                            Bắt đầu bài test
+                        </button>
+                        <p class="login-prompt">
+                            <a href="@Url.Action("Login", "Login")" class="login-link">Đăng nhập</a>
+                            để bắt đầu hành trình của bạn
+                        </p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Right sidebar -->
+        <div class="col-md-3 sidebar">
+            <div class="sidebar-content">
+                <h4 class="sidebar-title">Top 10 gần nhất</h4>
+                <div class="table-responsive">
+                    <table class="table table-hover leaderboard">
+                        <thead>
+                            <tr>
+                                <th>Tên</th>
+                                <th>Điểm</th>
+                                <th>Thời gian</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var test in ViewBag.RecentTests)
+                            {
+                                <tr>
+                                    <td>@test.FullName</td>
+                                    <td class="score-cell">@test.Score</td>
+                                    <td>@(((TimeSpan)test.TimeTaken).ToString(@"mm\:ss"))</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Thêm Animate.css từ CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+<style>
+    /* Main layout */
+    .main-wrapper {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        padding: 20px 0;
+    }
+
+    /* Main content styling */
+    .main-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+    }
+
+    .content-wrapper {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        max-width: 600px;
+        width: 100%;
+    }
+
+    .title {
+        color: #2c3e50;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .subtitle {
+        color: #7f8c8d;
+        margin-bottom: 30px;
+    }
+
+    /* Score card */
+    .score-card {
+        background: #3498db;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 10px;
+        margin: 20px auto;
+        max-width: 300px;
+        transition: transform 0.3s ease;
+    }
+
+        .score-card:hover {
+            transform: scale(1.05);
+        }
+
+    .score {
+        font-weight: bold;
+        font-size: 1.5rem;
+    }
+
+    /* Button styling */
+    .btn-custom {
+        padding: 15px 40px;
+        font-size: 1.2rem;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+        background: #e74c3c;
+        border: none;
+    }
+
+        .btn-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            background: #c0392b;
+        }
+
+    .login-prompt {
+        margin-top: 15px;
+        color: #666;
+    }
+
+    .login-link {
+        color: #3498db;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+        .login-link:hover {
+            text-decoration: underline;
+            color: #2980b9;
+        }
+
+    /* Sidebar styling */
+    .sidebar {
+        background: #ffffff;
+        padding: 20px;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar-content {
+        position: sticky;
+        top: 20px;
+    }
+
+    .sidebar-title {
+        color: #2c3e50;
+        border-bottom: 2px solid #3498db;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+    }
+
+    .leaderboard {
+        border: none;
+    }
+
+        .leaderboard th {
+            background: #3498db;
+            color: white;
+            font-weight: 500;
+            padding: 10px;
+        }
+
+        .leaderboard td {
+            padding: 10px;
+            vertical-align: middle;
+        }
+
+        .leaderboard tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .leaderboard tr:hover {
+            background: #e9ecef;
+            transition: background 0.2s ease;
+        }
+
+    .score-cell {
+        font-weight: bold;
+        color: #e74c3c;
+    }
+</style>

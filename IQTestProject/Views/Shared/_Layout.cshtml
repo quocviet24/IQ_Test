@@ -1,0 +1,140 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - IQTestProject</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/IQTestProject.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-dark bg-gradient shadow-sm">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">
+                    IQTestProject
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                        @if (Context.Session.GetString("Username") != null)
+                        {
+                            <li class="nav-item d-flex align-items-center">
+                                <span class="nav-link">Xin chào, @Context.Session.GetString("Username")</span>
+                            </li>
+                            @if (Context.Session.GetString("Role") == "Maneger")
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="Question" asp-action="Read">Manage Question</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="AccountManagement" asp-action="Index">Manage Account</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="Test" asp-action="ConfigureTest">Configure Test</a>
+                                </li>
+                            }
+                            else if (Context.Session.GetString("Role") == "User")
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="Test" asp-action="Start">Test IQ</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="Profile" asp-action="ViewProfile">Profile</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="Test" asp-action="History">History</a>
+                                </li>
+                            }
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Login" asp-action="Logout">Logout</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Login" asp-action="Login">Login</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="main-wrapper">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <style>
+        /* Navbar styling */
+        .navbar {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            padding: 1rem;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+            color: #ffffff !important; /* Đảm bảo logo luôn trắng */
+        }
+
+            .navbar-brand:hover {
+                transform: scale(1.05);
+            }
+
+        .nav-link {
+            color: blueviolet !important; /* Màu trắng ngà cho chữ thường */
+            transition: all 0.3s ease;
+        }
+
+            .nav-link:hover {
+                color: #e74c3c !important; /* Màu đỏ khi hover */
+                transform: translateY(-2px);
+            }
+
+        /* Main wrapper - Đồng bộ với Index */
+        .main-wrapper {
+            min-height: calc(100vh - 200px);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px 0;
+        }
+
+        /* Footer styling */
+        .footer {
+            background: #ffffff;
+            padding: 20px 0;
+            border-top: 2px solid #3498db;
+        }
+
+        .footer-link {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+            .footer-link:hover {
+                color: #2980b9;
+                text-decoration: underline;
+            }
+    </style>
+</body>
+</html>

@@ -1,0 +1,96 @@
+﻿@model IQTestProject.Models.Test
+
+@{
+    ViewData["Title"] = "Kết Quả Bài Kiểm Tra IQ";
+}
+
+<div class="container result-container animate__animated animate__fadeIn">
+    <div class="card result-card shadow-lg">
+        <div class="card-header bg-gradient text-white">
+            <h2 class="mb-0">Kết Quả Bài Kiểm Tra IQ</h2>
+        </div>
+        <div class="card-body">
+            <div class="score-section mb-4 animate__animated animate__zoomIn">
+                <p class="score-label"><strong>Chỉ số IQ của bạn:</strong></p>
+                <p class="score-value">@Model.Score</p>
+                <div class="score-description">
+                    @if (Model.Score < 85)
+                    {
+                        <p class="text-muted">Bạn dưới mức trung bình.</p>
+                    }
+                    else if (Model.Score >= 85 && Model.Score < 115)
+                    {
+                        <p class="text-info">Bạn có trí tuệ trung bình.</p>
+                    }
+                    else if (Model.Score >= 115 && Model.Score < 130)
+                    {
+                        <p class="text-success">Bạn có trí tuệ cao.</p>
+                    }
+                    else
+                    {
+                        <p class="text-primary fw-bold">Chúc mừng! Bạn thuộc nhóm thiên tài!</p>
+                    }
+                </div>
+            </div>
+
+            <h3 class="detail-title">Chi tiết câu trả lời</h3>
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Câu hỏi</th>
+                            <th>Đáp án của bạn</th>
+                            <th>Kết quả</th>
+                            <th>Đáp án đúng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var tq in Model.TestQuestions)
+                        {
+                            var correctOption = tq.Question.QuestionOptions.FirstOrDefault(o => o.IsCorrect);
+                            <tr class="animate__animated animate__fadeInUp">
+                                <td>@tq.Question.Content</td>
+                                <td>@tq.UserAnswer</td>
+                                <td>
+                                    @if (tq.IsCorrect == true)
+                                    {
+                                        <span class="text-success fw-bold">✔ Đúng</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-danger fw-bold">✘ Sai</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (tq.IsCorrect == false && correctOption != null)
+                                    {
+                                        @correctOption.OptionText
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">-</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="@Url.Action("Start", "Test")" class="btn btn-success btn-lg btn-custom me-2">
+                    Làm bài kiểm tra khác
+                </a>
+                <a href="@Url.Action("Index", "Home")" class="btn btn-primary btn-lg btn-custom me-2">
+                    Về trang chủ
+                </a>
+                <a href="@Url.Action("History", "Test")" class="btn btn-secondary btn-lg btn-custom">
+                    Xem lịch sử làm bài
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
